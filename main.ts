@@ -20,6 +20,8 @@ IMM[0x02] = 4;
 IMM[0x30] = IMM[0x31] = IMM[0x32] = IMM[0x33] = 2;
 
 // run(program, input) -> { out: Uint8Array, code: number }; a trap's code is the exit code.
+// The traps, as ISA.md numbers them: 2 underflow, 3 overflow, 4 divide by zero, 5 unknown opcode,
+// 6 memory address, 7 call depth, 8 RET empty, 9 pc outside or immediate cut off, 10 steps, 11 output.
 function run(p, inp) {
   const n = p.length;
   const D = new Int32Array(MAXS), C = new Int32Array(MAXC), M = new Int32Array(MAXM);
